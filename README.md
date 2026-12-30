@@ -35,18 +35,12 @@ Explore the corresponding [diabetes correlation heatmap](eda_outputs/diabetes_co
 
 ## Machine learning workflow
 
-```mermaid
-flowchart LR
-    A[Benchmark CSV files] --> B[Clean and split data]
-    B --> C[Stratified 80% training set]
-    B --> D[20% test set]
-    C --> E[Imputation and scaling where applicable]
-    E --> F[SMOTE]
-    F --> G[LR / RF / SVM]
-    G --> H[Evaluate candidates]
-    D --> H
-    H --> I[Select by test accuracy and save pipeline]
-    I --> J[Streamlit demo]
+```text
+Benchmark CSVs → clean and stratify → 80% training / 20% test
+                     Training → imputation / scaling → SMOTE → LR / RF / SVM
+                                                  Test → compare candidates
+                                  → save highest-test-accuracy pipeline
+                                  → Streamlit inference demo
 ```
 
 1. **Clean:** For diabetes data, zero entries in glucose, blood pressure, skin thickness, insulin and BMI are converted to missing values before training.
